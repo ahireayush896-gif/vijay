@@ -1,13 +1,13 @@
-# Vijay Notification Dispatcher
+# Vijay Module 2 — Audit & Telemetry Collector
 
 ## Architecture Overview
-Vijay Module 1 — Notification Dispatcher handles real-time outbound notifications across channels. It runs on Port 8100, utilizes RabbitMQ for asynchronous message queuing, and secures communication with OAuth2 Client Credentials authentication.
+The Vijay Platform - Audit & Telemetry Collector (Vijay Module 2) runs on Port 9200, backed by TimescaleDB for persistent time-series storage and securing telemetry ingest via HMAC Header authentication.
 
 ## Environment Variables
-- `PORT=8100`
-- `QUEUE_ENGINE=rabbitmq`
-- `AUTH_MODE=oauth2-client-credentials`
+- `PORT=9200`
+- `DB_ENGINE=timescaledb`
+- `AUTH_MODE=hmac`
 
 ## Endpoints
-- `POST /notify/email` - Dispatch an email notification asynchronously via RabbitMQ
-- `GET /notify/status` - Retrieve notification dispatch status and queue health
+- `POST /audit/events` - Ingest audit logs and telemetry events
+- `GET /audit/health` - Check the health status of the Audit & Telemetry service
