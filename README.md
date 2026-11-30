@@ -1,7 +1,7 @@
-# Vijay Audit & Telemetry Collector
+# Vijay Module 2 — Audit & Telemetry Collector
 
 ## Architecture Overview
-The Vijay Platform - Audit & Telemetry Collector runs on port 9200, backed by TimescaleDB for persistent time-series storage and securing telemetry ingest via HMAC Header authentication.
+The Vijay Platform - Audit & Telemetry Collector (Vijay Module 2) runs on Port 9200, backed by TimescaleDB for persistent time-series storage and securing telemetry ingest via HMAC Header authentication.
 
 ## Environment Variables
 - `PORT=9200`
