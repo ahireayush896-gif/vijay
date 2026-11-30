@@ -1,13 +1,13 @@
-# Vijay Order & Checkout API
+# Vijay Audit & Telemetry Collector
 
 ## Architecture Overview
-The Vijay Platform - Order & Checkout API runs on port 4000, backed by PostgreSQL for persistence and integrating with Stripe Webhooks for payment processing events.
+The Vijay Platform - Audit & Telemetry Collector runs on port 9200, backed by TimescaleDB for persistent time-series storage and securing telemetry ingest via HMAC Header authentication.
 
 ## Environment Variables
-- `PORT=4000`
-- `DB_ENGINE=postgres`
-- `AUTH_MODE=jwt`
+- `PORT=9200`
+- `DB_ENGINE=timescaledb`
+- `AUTH_MODE=hmac`
 
 ## Endpoints
-- `POST /orders` - Create a new order and initiate checkout
-- `GET /orders/:id` - Retrieve order details by ID
+- `POST /audit/events` - Ingest audit logs and telemetry events
+- `GET /audit/health` - Check the health status of the Audit & Telemetry service
